@@ -19,7 +19,7 @@ jobs:
       - name: Install OpenAI
         run: pip install openai
 
-            - name: Run Laura
+      - name: Run Laura
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python laura.py
