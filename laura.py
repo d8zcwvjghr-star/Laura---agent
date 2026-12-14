@@ -14,7 +14,7 @@ response = client.chat.completions.create(
     model="openrouter/free",
     messages=[
         {"role": "system", "content": instructions},
-        {"role": "user", "content": "Hello Laura. Introduce yourself and tell me what you can help me with."},
+        {"role": "user", "content": os.environ["LAURA_MESSAGE"]},
     ],
 )
 
