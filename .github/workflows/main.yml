@@ -2,6 +2,11 @@ name: Laura Agent
 
 on:
   workflow_dispatch:
+    inputs:
+      message:
+        description: Message for Laura
+        required: true
+        type: string
 
 jobs:
   laura:
@@ -22,4 +27,5 @@ jobs:
       - name: Run Laura
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          LAURA_MESSAGE: ${{ inputs.message }}
         run: python laura.py
